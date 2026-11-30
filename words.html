@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>短文 — Photo</title>
+  <meta name="description" content="短文与随笔。" />
+  <link rel="stylesheet" href="css/style.css?v=20261130h" />
+</head>
+<body>
+  <!-- 顶栏：与首页一致 -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Photo</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="切换明暗">
+      <span class="theme-icon-light">☾</span>
+      <span class="theme-icon-dark">☀</span>
+    </button>
+  </header>
+
+  <!-- 短文列表 -->
+  <main class="gallery-section words-page">
+    <div class="section-head">
+      <h2 class="section-title">短文 <span class="section-title-en">Words</span></h2>
+      <span class="section-count" id="words-count"></span>
+    </div>
+    <div class="words-feed" id="words-list"></div>
+    <p class="empty-tip" id="words-empty" hidden>NO WORDS YET — 在 js/words.js 里写下第一篇短文。</p>
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button id="load-more">加载更多</button>
+    </div>
+    <p class="end-tip" id="end-tip" hidden>— 完 —</p>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Junyao</p>
+    <p class="beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2025180058号-3</a>
+    </p>
+  </footer>
+
+  <script src="js/words.js?v=20261130c"></script>
+  <script src="js/words-ui.js?v=20261130c"></script>
+  <script src="js/theme.js?v=20261130c"></script>
+  <script src="js/words-page.js?v=20261130c"></script>
+</body>
+</html>

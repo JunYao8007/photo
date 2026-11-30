@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulk Photo — 一些被留下的瞬间</title>
+  <meta name="description" content="照片与短文：一些被留下的瞬间。" />
+  <link rel="stylesheet" href="css/style.css?v=20261130h" />
+</head>
+<body>
+  <!-- 顶栏 -->
+  <header class="site-header">
+    <a class="brand" href="#top">Photo</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="切换明暗">
+      <span class="theme-icon-light">☾</span>
+      <span class="theme-icon-dark">☀</span>
+    </button>
+  </header>
+
+  <!-- 短文栏：最新 3 篇 -->
+  <section class="gallery-section words-section">
+    <div class="section-head">
+      <h2 class="section-title">短文 <span class="section-title-en">Words</span></h2>
+      <a class="view-all" href="words.html">查看全部 ›</a>
+    </div>
+    <div class="words-feed" id="latest-words"></div>
+  </section>
+
+  <!-- 影像：瀑布流（无索引、无分类） -->
+  <main class="gallery-section" id="top">
+    <div class="section-head">
+      <h2 class="section-title">影像 <span class="section-title-en">Frames</span></h2>
+      <span class="section-count" id="photo-count"></span>
+    </div>
+    <div class="masonry" id="masonry"><!-- 由 js/photos.js 渲染 --></div>
+    <p class="empty-tip" id="empty-tip" hidden>NO FRAMES YET — 把照片放进 photos 文件夹，并在 js/photos.js 里写上它的短文。</p>
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button id="load-more">加载更多</button>
+    </div>
+    <p class="end-tip" id="end-tip" hidden>— 无 —</p>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Junyao</p>
+    <p class="beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备2025180058号-3</a>
+    </p>
+  </footer>
+
+  <!-- 灯箱：大图 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="关闭">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="上一张">‹</button>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="下一张">›</button>
+    <div class="lb-body">
+      <figure class="lb-figure" id="lb-figure">
+        <figcaption class="lb-index" id="lb-index"></figcaption>
+      </figure>
+      <aside class="lb-info" id="lb-info" hidden>
+        <div class="lb-info-title" id="lb-info-title"></div>
+        <div class="lb-info-list" id="lb-info-list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="js/words.js?v=20261130c"></script>
+  <script src="js/photos.js?v=20261130g"></script>
+  <script src="js/words-ui.js?v=20261130c"></script>
+  <script src="js/theme.js?v=20261130c"></script>
+  <script src="js/exif-data.js?v=20261130f"></script>
+  <script src="js/main.js?v=20261130h"></script>
+</body>
+</html>
