@@ -112,14 +112,57 @@ def extract(path):
     }
 
 
+def load_existing():
+    if not os.path.exists(OUTPUT):
+        return {}
+    text = open(OUTPUT, encoding="utf-8").read()
+    marker = "const EXIF_DATA = "
+    if marker not in text:
+        return {}
+    raw = text.split(marker, 1)[1].strip().rstrip(";")
+    try:
+        return json.loads(raw)
+    except Exception:
+        return {}
+
+
 def main():
+    existing = load_existing()
     result = {}
     for name in sorted(os.listdir(PHOTOS)):
         if name.lower().startswith("avatar."):
             continue
         if not re.search(r"\.(jpe?g|png|heic|heif)$", name, re.I):
             continue
-        result[name] = extract(os.path.join(PHOTOS, name))
+
+        stem, ext = os.path.splitext(name)
+        source = os.path.join(PHOTOS, name)
+        if ext.lower() in (".jpg", ".jpeg"):
+            # 有 HEIC 原片时从原片取元数据；没有则沿用已生成的数据
+            heic_source = None
+            for candidate in (stem + ".HEIC", stem + ".heic"):
+                path = os.path.join(PHOTOS, candidate)
+                if os.path.exists(path):
+                    heic_source = path
+                    break
+            if heic_source:
+                source = heic_source
+            elif name in existing:
+                result[name] = existing[name]
+                continue
+        elif ext.lower() in (".heic", ".heif"):
+            # 已有 JPEG 副本时不再重复生成 HEIC 条目
+            if any(
+                os.path.exists(os.path.join(PHOTOS, stem + candidate))
+                for candidate in (".jpg", ".JPG")
+            ):
+                continue
+
+        meta = extract(source)
+        for key, value in existing.get(name, {}).items():
+            if not meta.get(key) and value:
+                meta[key] = value
+        result[name] = meta
 
     body = json.dumps(result, ensure_ascii=False, indent=2)
     with open(OUTPUT, "w", encoding="utf-8") as f:

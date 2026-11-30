@@ -52,33 +52,40 @@
       img.src = cached
       return
     }
+
+    let decoding = false
+    const decode = () => {
+      if (decoding) return
+      decoding = true
+      if (decodedCache.has(file)) {
+        img.src = decodedCache.get(file)
+        return
+      }
+      ensureHeicLib()
+        .then(() => fetch(`photos/${file}`))
+        .then((r) => r.blob())
+        .then((blob) =>
+          window.heic2any({ blob, toType: 'image/jpeg', quality: 0.92 }),
+        )
+        .then((res) => {
+          const out = Array.isArray(res) ? res[0] : res
+          const url = URL.createObjectURL(out)
+          decodedCache.set(file, url)
+          img.src = url
+        })
+        .catch(() => {
+          img.alt = '图片加载失败：' + file
+        })
+    }
+
     img.src = `photos/${file}`
     if (!isHeic) return
-    img.addEventListener(
-      'error',
-      () => {
-        if (decodedCache.has(file)) {
-          img.src = decodedCache.get(file)
-          return
-        }
-        ensureHeicLib()
-          .then(() => fetch(`photos/${file}`))
-          .then((r) => r.blob())
-          .then((blob) =>
-            window.heic2any({ blob, toType: 'image/jpeg', quality: 0.92 }),
-          )
-          .then((res) => {
-            const out = Array.isArray(res) ? res[0] : res
-            const url = URL.createObjectURL(out)
-            decodedCache.set(file, url)
-            img.src = url
-          })
-          .catch(() => {
-            img.alt = '图片加载失败：' + file
-          })
-      },
-      { once: true },
-    )
+
+    img.addEventListener('error', decode, { once: true })
+    if (img.complete && img.naturalWidth === 0) decode()
+    setTimeout(() => {
+      if (!decoding && img.complete && img.naturalWidth === 0) decode()
+    }, 1500)
   }
 
   /* ---------- 单个条目渲染 ---------- */
@@ -119,11 +126,16 @@
       `
       frame.appendChild(badge)
 
+      let hovering = false
+      video.addEventListener('playing', () => {
+        if (hovering) frame.classList.add('playing')
+      })
       frame.addEventListener('mouseenter', () => {
-        frame.classList.add('playing')
+        hovering = true
         video.play().catch(() => {})
       })
       frame.addEventListener('mouseleave', () => {
+        hovering = false
         frame.classList.remove('playing')
         video.pause()
         video.currentTime = 0

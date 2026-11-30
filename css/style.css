@@ -254,10 +254,6 @@ html:not([data-theme="dark"]) .theme-icon-dark { display: none; }
   opacity: 1;
 }
 
-.frame.playing img {
-  opacity: 0;
-}
-
 .frame.playing:hover img {
   transform: none;
   filter: none;

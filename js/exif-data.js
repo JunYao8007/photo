@@ -14,7 +14,7 @@ const EXIF_DATA = {
     "exposureProgram": "",
     "exposureTime": ""
   },
-  "IMG_2909.HEIC": {
+  "IMG_2909.jpg": {
     "date": "2024-03-29",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -28,7 +28,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/5,348"
   },
-  "IMG_2912.HEIC": {
+  "IMG_2912.jpg": {
     "date": "2024-03-29",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -42,7 +42,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/60"
   },
-  "IMG_2914.HEIC": {
+  "IMG_2914.jpg": {
     "date": "2024-03-29",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -56,7 +56,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/51"
   },
-  "IMG_3422.HEIC": {
+  "IMG_3422.jpg": {
     "date": "2024-04-30",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -70,7 +70,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/292"
   },
-  "IMG_3939.HEIC": {
+  "IMG_3939.jpg": {
     "date": "2024-05-02",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -84,7 +84,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/943"
   },
-  "IMG_3942.HEIC": {
+  "IMG_3942.jpg": {
     "date": "2024-05-02",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -98,7 +98,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/2,016"
   },
-  "IMG_3943.HEIC": {
+  "IMG_3943.jpg": {
     "date": "2024-05-02",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -112,7 +112,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/12,346"
   },
-  "IMG_4538.HEIC": {
+  "IMG_4538.jpg": {
     "date": "2022-07-17",
     "make": "Apple",
     "model": "iPhone XR",
@@ -126,7 +126,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/60"
   },
-  "IMG_4977.HEIC": {
+  "IMG_4977.jpg": {
     "date": "2024-07-17",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -140,7 +140,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/1,114"
   },
-  "IMG_4978.HEIC": {
+  "IMG_4978.jpg": {
     "date": "2024-07-17",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -154,7 +154,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/631"
   },
-  "IMG_5977.HEIC": {
+  "IMG_5977.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -168,7 +168,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/3,802"
   },
-  "IMG_5980.HEIC": {
+  "IMG_5980.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -182,7 +182,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/95"
   },
-  "IMG_5983.HEIC": {
+  "IMG_5983.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -196,7 +196,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/51"
   },
-  "IMG_5984.HEIC": {
+  "IMG_5984.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -210,7 +210,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/568"
   },
-  "IMG_5986.HEIC": {
+  "IMG_5986.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
@@ -224,7 +224,7 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/100"
   },
-  "IMG_6096.HEIC": {
+  "IMG_6096.jpg": {
     "date": "2026-03-24",
     "make": "Apple",
     "model": "iPhone 15 Pro",
