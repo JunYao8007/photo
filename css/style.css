@@ -213,8 +213,9 @@ html:not([data-theme="dark"]) .theme-icon-dark { display: none; }
   gap: 1rem;
 }
 
-@media (max-width: 640px) { .masonry { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 460px) { .masonry { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .masonry { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+}
 
 .frame {
   aspect-ratio: 4 / 5;
