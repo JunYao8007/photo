@@ -1,23 +1,13 @@
-/* 瀑布流分页渲染（照片/HEIC/实况 + 穿插短文卡）+ 灯箱 + 明暗主题，零依赖 */
+/* 核心：照片数据排序 + 图片兼容显示 + 灯箱 + 首页短文，零依赖
+ * 各视图（列表 / 目录 / 随机 / 轮播）的渲染见 views.js */
 
 (function () {
-  /* 清单文件语法出错时给提示，避免整页空白 */
+  /* 清单文件语法出错时给出提示，避免整页空白 */
   if (typeof ITEMS === 'undefined') {
-    const tip = document.getElementById('empty-tip')
-    tip.hidden = false
-    tip.textContent = '清单文件 js/photos.js 有语法错误：请检查括号和逗号是否配对'
+    const countEl = document.getElementById('photo-count')
+    if (countEl) countEl.textContent = '清单文件 js/photos.js 有语法错误'
     return
   }
-
-  const masonry = document.getElementById('masonry')
-  const emptyTip = document.getElementById('empty-tip')
-  const countEl = document.getElementById('photo-count')
-  const loadMoreWrap = document.getElementById('load-more-wrap')
-  const loadMoreBtn = document.getElementById('load-more')
-  const endTip = document.getElementById('end-tip')
-  const sentinel = document.getElementById('sentinel')
-
-  const PAGE_SIZE = 6 // 首屏及每页条目数（照片 + 短文卡合计）
 
   /* 按 EXIF 拍摄时间从新到旧排序；没有拍摄时间的条目排在最后 */
   const shootDate = (item) =>
@@ -26,7 +16,6 @@
     shootDate(b).localeCompare(shootDate(a)),
   )
   const photos = sortedItems.filter((item) => item.file)
-  let shown = 0
 
   /* ---------- 图片显示：普通图片直出，HEIC 兼容所有浏览器 ---------- */
   const decodedCache = new Map()
@@ -88,108 +77,7 @@
     }, 1500)
   }
 
-  /* ---------- 单个条目渲染 ---------- */
-  function renderItem(item) {
-    const frame = document.createElement('figure')
-    frame.className = 'frame frame-enter'
-    frame.setAttribute('data-index', photos.indexOf(item))
-
-    const img = document.createElement('img')
-    img.loading = 'lazy'
-    img.decoding = 'async'
-    img.alt = item.title || ''
-    showImage(img, item.file)
-    frame.appendChild(img)
-
-    let video = null
-    if (item.video) {
-      video = document.createElement('video')
-      video.className = 'frame-video'
-      video.muted = true
-      video.loop = true
-      video.playsInline = true
-      video.preload = 'none'
-      video.setAttribute('playsinline', '')
-      video.src = `photos/${item.video}`
-      frame.appendChild(video)
-
-      const badge = document.createElement('span')
-      badge.className = 'live-badge'
-      badge.setAttribute('aria-label', '实况')
-      badge.innerHTML = `
-        <svg class="live-icon" viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="6.2" />
-          <circle cx="8" cy="8" r="2.4" />
-          <path d="M8 1.8a6.2 6.2 0 0 1 5.4 3.1M8 14.2A6.2 6.2 0 0 1 2.6 11.1" />
-        </svg>
-        <span>实况</span>
-      `
-      frame.appendChild(badge)
-
-      let hovering = false
-      video.addEventListener('playing', () => {
-        if (hovering) frame.classList.add('playing')
-      })
-      frame.addEventListener('mouseenter', () => {
-        hovering = true
-        video.play().catch(() => {})
-      })
-      frame.addEventListener('mouseleave', () => {
-        hovering = false
-        frame.classList.remove('playing')
-        video.pause()
-        video.currentTime = 0
-      })
-    }
-
-    if (item.title) {
-      const cap = document.createElement('figcaption')
-      cap.className = 'frame-caption'
-      cap.textContent = item.title
-      frame.appendChild(cap)
-    }
-
-    frame.addEventListener('click', () => openLightbox(photos.indexOf(item)))
-    masonry.appendChild(frame)
-  }
-
-  /* ---------- 分页 ---------- */
-  function updateMoreUI() {
-    const done = shown >= sortedItems.length
-    loadMoreWrap.hidden = done || !sortedItems.length
-    endTip.hidden = !done || !sortedItems.length
-    if (done) observer.disconnect()
-  }
-
-  function renderNextPage() {
-    const slice = sortedItems.slice(shown, shown + PAGE_SIZE)
-    slice.forEach(renderItem)
-    shown += slice.length
-    updateMoreUI()
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting && shown < sortedItems.length) renderNextPage()
-    },
-    { rootMargin: '300px' },
-  )
-
-  if (!sortedItems.length) {
-    emptyTip.hidden = false
-    countEl.textContent = '共 0 帧'
-  } else {
-    countEl.textContent = `共 ${photos.length} 帧`
-    renderNextPage()
-  }
-
-  observer.observe(sentinel)
-
-  loadMoreBtn.addEventListener('click', renderNextPage)
-
-  document.getElementById('year').textContent = new Date().getFullYear()
-
-  /* ---------- 首页短文栏：最新 3 篇（按日期倒序） ---------- */
+  /* ---------- 首页短文栏：最新 1 篇（按日期倒序） ---------- */
   const latestWords = document.getElementById('latest-words')
   if (latestWords && typeof WORDS !== 'undefined') {
     const sortedWords = [...WORDS].sort((a, b) =>
@@ -200,7 +88,7 @@
     })
   }
 
-  /* ---------- 灯箱（实况条目播放视频，其余显示静图） ---------- */
+  /* ---------- 灯箱 ---------- */
   const lightbox = document.getElementById('lightbox')
   const lbFig = document.getElementById('lb-figure')
   const lbIndex = document.getElementById('lb-index')
@@ -306,4 +194,18 @@
     if (e.key === 'ArrowLeft') step(-1)
     if (e.key === 'ArrowRight') step(1)
   })
+
+  const countEl = document.getElementById('photo-count')
+  if (countEl) countEl.textContent = `共 ${photos.length} 帧`
+  document.getElementById('year').textContent = new Date().getFullYear()
+
+  /* 供其他视图模块复用：照片数据、灯箱、图片显示、日期 */
+  window.PhotoApp = {
+    photos,
+    openLightbox,
+    showImage,
+    dateOf(file) {
+      return (typeof EXIF_DATA !== 'undefined' && EXIF_DATA[file]?.date) || ''
+    },
+  }
 })()
