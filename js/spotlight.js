@@ -26,6 +26,7 @@
   let center = 0
   let timer = null
   let active = true
+  let userPaused = false
   const cards = []
 
   function offsetOf(i) {
@@ -77,9 +78,18 @@
     barEl.style.width = '100%'
   }
 
+  /* 冻结进度条在当前宽度，而不是把它清零 */
+  function freezeProgress() {
+    const w = barEl.getBoundingClientRect().width
+    /* 视图切走时面板已隐藏，宽度为 0，此时不要覆盖已冻结的进度 */
+    if (!w) return
+    barEl.style.transition = 'none'
+    barEl.style.width = w + 'px'
+  }
+
   function schedule() {
     clearInterval(timer)
-    if (!active || reduceMotion) return
+    if (!active || userPaused || reduceMotion) return
     restartProgress()
     timer = setInterval(() => {
       center = (center + 1) % total
@@ -91,13 +101,34 @@
   function pause() {
     active = false
     clearInterval(timer)
-    barEl.style.transition = 'none'
+    freezeProgress()
   }
 
   function resume() {
     active = true
     render()
     schedule()
+  }
+
+  /* 手动暂停按钮：状态独立于视图切换，切走再回来仍保持 */
+  const playBtn = document.getElementById('spotlight-play')
+  function renderPlayBtn() {
+    if (!playBtn) return
+    playBtn.classList.toggle('is-paused', userPaused)
+    playBtn.setAttribute('aria-pressed', String(userPaused))
+    playBtn.setAttribute('aria-label', userPaused ? '继续轮播' : '暂停轮播')
+  }
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      userPaused = !userPaused
+      renderPlayBtn()
+      if (userPaused) {
+        clearInterval(timer)
+        freezeProgress()
+      } else {
+        schedule()
+      }
+    })
   }
 
   function goTo(i) {
@@ -187,6 +218,7 @@
 
   window.SpotlightView = { pause, resume }
 
+  renderPlayBtn()
   render()
   schedule()
 })()
