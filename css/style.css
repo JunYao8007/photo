@@ -33,24 +33,12 @@ body {
   transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* ---------- 顶栏：navbar39 风格，固定在内容框内 ---------- */
+/* ---------- 顶栏：navbar39 风格，随页面滚动，不固定 ---------- */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
   max-width: 720px;
   width: 100%;
   margin: 0 auto;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease, background 0.3s ease;
-}
-
-.site-header.is-scrolled {
-  border-bottom-color: var(--line);
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
 }
 
 .nav-inner {
@@ -61,12 +49,23 @@ body {
 }
 
 .brand {
-  font-size: 0.98rem;
-  letter-spacing: 0.16em;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
   text-decoration: none;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+}
+
+.brand-j { color: #ff5a1f; }
+.brand-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #9b9892;
+  vertical-align: 0.1em;
 }
 
 .nav-links {
@@ -112,7 +111,7 @@ body {
   text-decoration: none;
   white-space: nowrap;
   padding: 0.4rem 0.8rem;
-  border-radius: 999px;
+  border-radius: 6px;
   line-height: 1.4;
   transition: opacity 0.2s ease;
 }

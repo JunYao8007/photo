@@ -1,7 +1,6 @@
-/* 导航：滚动细线 + 链接滑动下划线，首页与短文页共用 */
+/* 导航：链接滑动下划线，首页与短文页共用 */
 
 (function () {
-  const header = document.getElementById('site-header')
   const underline = document.getElementById('nav-underline')
   const links = [...document.querySelectorAll('.nav-links .nav-link')]
   const active = links.find((l) => l.classList.contains('is-active')) || links[0]
@@ -22,13 +21,4 @@
   window.addEventListener('resize', () => {
     place(document.querySelector('.nav-links .nav-link:hover') || active)
   })
-
-  /* 滚动后出现细线 */
-  if (header) {
-    const onScroll = () =>
-      header.classList.toggle('is-scrolled', window.scrollY > 4)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-  }
-
 })()
