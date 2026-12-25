@@ -52,4 +52,5 @@ const ITEMS = [
   { file: 'IMG_3779.jpg', title: 'IMG 3779' },
   { file: 'IMG_3785.jpg', title: 'IMG 3785' },
   { file: 'IMG_3826.jpg', title: 'IMG 3826' },
+  { file: 'IMG_3910.jpg', title: 'IMG 3910' },
 ]

@@ -196,6 +196,20 @@ const EXIF_DATA = {
     "exposureProgram": "正常",
     "exposureTime": "1/100"
   },
+  "IMG_3910.jpg": {
+    "date": "2026-12-25",
+    "make": "Apple",
+    "model": "iPhone 15 Pro",
+    "colorSpace": "RGB",
+    "profile": "sRGB IEC61966-2.1",
+    "focalLength": "6.76 毫米",
+    "alpha": "否",
+    "redEye": "否",
+    "metering": "矩阵测光",
+    "aperture": "f/1.78",
+    "exposureProgram": "正常",
+    "exposureTime": "1/25"
+  },
   "IMG_3939.jpg": {
     "date": "2024-05-02",
     "make": "Apple",
